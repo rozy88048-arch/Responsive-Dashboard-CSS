@@ -1,0 +1,434 @@
+/* 1. DESIGN TOKENS */
+:root {
+    --primary: #7c3aed;
+    --secondary: #a78bfa;
+    --background: #f5f3ff;
+    --surface: rgba(255, 255, 255, 0.9);
+    --text: #25213b;
+    --muted: #77738c;
+    --border: #e9e3f5;
+
+    --font-family: Arial, sans-serif;
+    --font-small: 14px;
+    --font-medium: 18px;
+    --font-large: 30px;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+
+    --radius-small: 10px;
+    --radius-medium: 16px;
+    --radius-large: 22px;
+
+    --shadow: 0 6px 22px rgba(76, 29, 149, 0.08);
+    --transition: 0.3s ease;
+}
+
+/* 2. DARK THEME */
+body.dark-theme {
+    --background: #171525;
+    --surface: #252238;
+    --text: #f5f3ff;
+    --muted: #b7b0cc;
+    --border: #39334f;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+/* 4. SIDEBAR */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #302052, #211638);
+    color: white;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #c4b5fd;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: #ddd6f5;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: var(--radius-small);
+    transition: var(--transition);
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #7c3aed;
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #b7aaca;
+    font-size: 13px;
+}
+
+/* 5. MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-4);
+}
+
+/* 6. TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.topbar h1 {
+    font-size: var(--font-large);
+    font-weight: 700;
+}
+
+.topbar p {
+    color: var(--muted);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile {
+    background: var(--surface);
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+}
+
+/* 7. THEME BUTTON */
+.theme-toggle {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    font-size: var(--font-small);
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: #6d28d9;
+    transform: translateY(-3px);
+}
+
+/* 8. DASHBOARD GRID */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+/* 9. CARDS */
+.stat-card,
+.activity,
+.progress {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.stat-card {
+    padding: var(--space-3);
+}
+
+.stat-card:hover,
+.activity:hover,
+.progress:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(76, 29, 149, 0.13);
+}
+
+.stat-card p {
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* 10. ACTIVITY AND PROGRESS */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.activity,
+.progress {
+    padding: var(--space-3);
+}
+
+.activity h2,
+.progress h2 {
+    margin-bottom: 18px;
+}
+
+.update {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.update p {
+    overflow-wrap: anywhere;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: var(--secondary);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* 11. PROGRESS BAR */
+.progress p,
+.progress span {
+    color: var(--muted);
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e5e0ef;
+    border-radius: 20px;
+    margin: 18px 0 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #c084fc);
+    border-radius: 20px;
+}
+
+.progress span {
+    font-size: 13px;
+}
+
+/* 12. FOOTER */
+footer {
+    text-align: center;
+    padding: var(--space-4) 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 13. ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* 14. LARGE DESKTOP */
+@media (min-width: 1440px) {
+    .main-content {
+        padding: 45px;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .stat-card {
+        padding: 32px;
+    }
+}
+
+/* 15. LAPTOP */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 16. TABLET */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 25px;
+    }
+}
+
+/* 17. MOBILE */
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 14px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .activity,
+    .progress {
+        padding: 16px;
+    }
+
+    .update {
+        font-size: 13px;
+    }
+}
+
+/* 18. SMALL MOBILE */
+@media (max-width: 320px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 7px 9px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .profile,
+    .theme-toggle {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* 19. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

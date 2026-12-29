@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DashFlow Responsive Dashboard">
+    <title>DashFlow | Responsive Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">Dash<span>Flow.</span></h2>
+
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#projects">Projects</a>
+            <a href="#settings">Settings</a>
+        </nav>
+
+        <p class="sidebar-footer">© 2026 DashFlow</p>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <header class="topbar">
+            <div>
+                <h1>Welcome Back!</h1>
+                <p>Here is your project overview.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="profile">Admin Profile</span>
+                <button id="themeToggle" class="theme-toggle">
+                    🌙 Dark Mode
+                </button>
+            </div>
+        </header>
+
+        <section class="stats" id="dashboard">
+
+            <article class="stat-card">
+                <p>Total Projects</p>
+                <h2>24</h2>
+                <span>Active projects</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Completed Tasks</p>
+                <h2>86</h2>
+                <span>Tasks completed</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Pending Tasks</p>
+                <h2>12</h2>
+                <span>Tasks remaining</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Team Members</p>
+                <h2>08</h2>
+                <span>Working together</span>
+            </article>
+
+        </section>
+
+        <section class="content-grid" id="projects">
+
+            <div class="activity">
+                <h2>Recent Activity</h2>
+
+                <div class="update">
+                    <span class="dot"></span>
+                    <p>New project created successfully.</p>
+                </div>
+
+                <div class="update">
+                    <span class="dot"></span>
+                    <p>Website design task completed.</p>
+                </div>
+
+                <div class="update">
+                    <span class="dot"></span>
+                    <p>Team meeting scheduled.</p>
+                </div>
+
+                <div class="update">
+                    <span class="dot"></span>
+                    <p>Project report updated.</p>
+                </div>
+            </div>
+
+            <div class="progress" id="settings">
+                <h2>Project Progress</h2>
+                <p>Overall project completion</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <span>75% Completed</span>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>DashFlow Dashboard | Designed for Everyone</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
